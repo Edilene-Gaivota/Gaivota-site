@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0E2F3A">
+  <meta name="description" content="Simule um cenário de INSS de obra com a Gaivota. Um passo a passo para pessoa física e jurídica, com memória de cálculo e premissas claras.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://gaivota-consultoria-contabil.pages.dev/simulador-inss-obra/">
+  <link rel="icon" type="image/png" href="/assets/favicon-asas-gaivota.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Simulador de INSS de Obra | Gaivota Consultoria Contábil</title>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#simulador">Ir para o simulador</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Gaivota Consultoria Contábil, página inicial">
+      <img src="/assets/logo.png" alt="Gaivota Consultoria Contábil" width="183" height="66">
+    </a>
+    <nav aria-label="Navegação principal"><a href="/">Início</a><a href="/blog/">Blog</a><a class="header-contact" href="https://wa.me/5511926660609" target="_blank" rel="noopener noreferrer">Fale com a Gaivota</a></nav>
+  </header>
+
+  <main id="principal">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Planejamento e regularização de obras</p>
+        <h1 id="page-title">Simule o INSS<br><em>da sua obra.</em></h1>
+        <p class="hero-description">Vamos começar pelo que você já sabe. Conte um pouco sobre a construção e veja como a estimativa é formada, passo a passo.</p>
+        <p class="audience"><span>Pessoa física</span><span>Pessoa jurídica</span><span>Sem cadastro</span></p>
+      </div>
+      <div class="hero-note">
+        <svg class="house-illustration" width="184" height="134" viewBox="0 0 184 134" fill="none" aria-hidden="true"><path d="M12 112h160M28 107V57l48-34 49 34v50M20 62l56-40 57 40M76 22V10M44 107V70h27v37M88 72h20v18H88zM136 108V51h24v57M130 52h36M142 65h12M142 78h12M142 91h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 122h42m8 0h69m8 0h23M80 10h35M97 10v18" stroke="#2CB38D" stroke-width="1.5" stroke-linecap="round"/><circle cx="98" cy="43" r="6" fill="#C6E9DC"/></svg>
+        <p>Uma primeira visão,<br><strong>com as premissas à vista.</strong></p>
+        <span>O resultado depende das informações da obra e do índice utilizado.</span>
+      </div>
+    </section>
+
+    <div class="workspace" id="simulador">
+      <div class="main-column">
+        <form id="sim-form" class="form-card" novalidate>
+          <nav class="steps" aria-label="Etapas da simulação">
+            <ol>
+              <li data-progress="1" data-progress-step="1" class="is-active" aria-current="step"><span class="step-circle">1</span><span>Seu perfil</span></li>
+              <li data-progress="2" data-progress-step="2"><span class="step-circle">2</span><span>Sua obra</span></li>
+              <li data-progress="3" data-progress-step="3"><span class="step-circle">3</span><span>Simulação</span></li>
+            </ol>
+          </nav>
+          <div class="form-content">
+            <div id="form-errors" class="form-errors" role="alert" tabindex="-1" hidden></div>
+
+            <section data-step="1" aria-labelledby="step-title-1">
+              <p class="section-label">Para começar</p>
+              <h2 id="step-title-1" tabindex="-1">Quem responde pela obra?</h2>
+              <p class="section-description">Escolha o perfil do responsável. As próximas perguntas se adaptam à sua situação.</p>
+              <fieldset class="choice-fieldset">
+                <legend class="sr-only">Perfil do responsável</legend>
+                <div class="profile-options">
+                  <label class="choice-card">
+                    <input type="radio" name="person" value="pf" checked>
+                    <svg class="choice-icon" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="16" cy="10" r="5"/><path d="M6 27v-3a10 10 0 0 1 20 0v3H6Z"/></svg>
+                    <strong>Pessoa física</strong><span>A obra está sob responsabilidade de uma pessoa.</span>
+                  </label>
+                  <label class="choice-card">
+                    <input type="radio" name="person" value="pj">
+                    <svg class="choice-icon" viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 28V5h20v23H6ZM13 28v-7h6v7M11 10h3m4 0h3m-10 5h3m4 0h3"/></svg>
+                    <strong>Pessoa jurídica</strong><span>A responsável é uma empresa ou outra organização.</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div id="pj-options" class="conditional-panel" hidden>
+                <div class="field">
+                  <label for="accounting">A empresa tem contabilidade regular da obra?</label>
+                  <select id="accounting"><option value="unknown">Ainda não sei</option><option value="regular">Sim, com escrituração regular da obra</option><option value="indirect">Não — simular por aferição indireta</option></select>
+                  <p class="hint">A escrituração precisa refletir a obra e seus custos. Ter um contador, por si só, não confirma essa condição.</p>
+                </div>
+                <div class="field"><label for="tax-regime">Regime da empresa considerado na simulação</label><select id="tax-regime"><option value="unknown">Ainda não sei</option><option value="standard">Fora do Simples Nacional</option><option value="simples">Simples Nacional</option></select></div>
+                <div class="field"><label for="payroll-relief">A obra tem desoneração da folha?</label><select id="payroll-relief"><option value="no">Não — considerar sem desoneração</option><option value="yes">Sim</option><option value="unknown">Ainda não sei</option></select><p class="hint">A desoneração exige conferir o enquadramento e o período da obra.</p></div>
+              </div>
+
+              <p class="privacy-note"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="4" y="8" width="12" height="9" rx="2"/><path d="M6.5 8V5a3.5 3.5 0 0 1 7 0v3M10 11v3"/></svg>Você não precisa informar nome, CPF, CNPJ ou endereço.</p>
+              <div class="step-actions"><button class="button primary" type="button" data-next>Continuar</button><button class="text-button" id="example" type="button">Testar exemplo preenchido</button></div>
+            </section>
+
+            <section data-step="2" aria-labelledby="step-title-2" hidden>
+              <p class="section-label">Um pouco sobre a construção</p>
+              <h2 id="step-title-2" tabindex="-1">Como é a sua obra?</h2>
+              <p class="section-description">Informe a área e as características principais. Os detalhes adicionais são opcionais.</p>
+              <div class="fields-grid">
+                <div class="field"><label for="uf">Estado da obra</label><select id="uf"><option value="AC">Acre</option><option value="AL">Alagoas</option><option value="AP">Amapá</option><option value="AM">Amazonas</option><option value="BA">Bahia</option><option value="CE">Ceará</option><option value="DF">Distrito Federal</option><option value="ES">Espírito Santo</option><option value="GO">Goiás</option><option value="MA">Maranhão</option><option value="MT">Mato Grosso</option><option value="MS">Mato Grosso do Sul</option><option value="MG">Minas Gerais</option><option value="PA">Pará</option><option value="PB">Paraíba</option><option value="PR">Paraná</option><option value="PE">Pernambuco</option><option value="PI">Piauí</option><option value="RJ">Rio de Janeiro</option><option value="RN">Rio Grande do Norte</option><option value="RS">Rio Grande do Sul</option><option value="RO">Rondônia</option><option value="RR">Roraima</option><option value="SC">Santa Catarina</option><option value="SP" selected>São Paulo</option><option value="SE">Sergipe</option><option value="TO">Tocantins</option></select></div>
+                <div class="field"><label for="destination">O que está sendo construído?</label><select id="destination"><option value="casa">Casa residencial</option><option value="multifamiliar">Prédio residencial</option><option value="comercial">Comercial — salas e lojas</option><option value="galpao">Galpão industrial</option><option value="other">Outra / popular / edifício de garagens / não predial</option></select><p class="hint">Casa ou conjunto popular, edifício de garagens e uso misto: selecione “Outra”. Esses casos têm critérios próprios.</p></div>
+                <div class="field"><label for="area">Área principal da obra</label><div class="input-unit"><input type="text" id="area" inputmode="decimal" placeholder="Ex.: 150" aria-describedby="area-help" autocomplete="off"><span aria-hidden="true">m²</span></div><p class="hint" id="area-help">Some todos os pavimentos da categoria informada. É a área da construção, não a do terreno.</p></div>
+                <div class="field"><label for="category">Tipo de intervenção</label><select id="category"><option value="nova">Construção nova</option><option value="acrescimo">Acréscimo de área</option><option value="reforma">Reforma</option><option value="demolicao">Demolição</option></select><p class="hint">Para acréscimo, informe apenas a área acrescentada.</p></div>
+              </div>
+              <div class="field"><label for="structure">Estrutura e paredes externas</label><select id="structure"><option value="alvenaria">Alvenaria</option><option value="mista">Madeira ou mista, conforme enquadramento no SERO</option></select><p class="hint">O enquadramento como madeira ou mista exige documentação. Apenas o telhado de madeira não caracteriza essa condição.</p></div>
+              <details class="optional-details" id="details-options">
+                <summary><span>Quero incluir mais detalhes<small>Áreas complementares e remuneração já informada</small></span><span class="details-plus" aria-hidden="true">+</span></summary>
+                <div class="details-body">
+                  <p class="hint">Preencha somente se souber os valores. Estas áreas devem estar separadas da área principal acima. Podem incluir piscina, quadra ou garagem térrea fora da projeção da construção, conforme o enquadramento no CNO. Não use este campo para varandas, sacadas ou terraços.</p>
+                  <div class="fields-grid">
+                    <div class="field"><label for="covered">Área complementar coberta</label><div class="input-unit"><input type="text" id="covered" inputmode="decimal" placeholder="0" autocomplete="off"><span aria-hidden="true">m²</span></div></div>
+                    <div class="field"><label for="uncovered">Área complementar descoberta</label><div class="input-unit"><input type="text" id="uncovered" inputmode="decimal" placeholder="0" autocomplete="off"><span aria-hidden="true">m²</span></div></div>
+                  </div>
+                  <p class="hint">O enquadramento como área complementar precisa corresponder às regras e aos documentos da obra. Em galpão industrial, confirme também a mesma destinação das áreas complementares.</p>
+                  <div class="field"><label for="remuneration">Remuneração de empregados vinculada ao CNO, atualizada</label><div class="input-unit currency"><span aria-hidden="true">R$</span><input type="text" id="remuneration" inputmode="decimal" placeholder="0,00" aria-describedby="remuneration-help" autocomplete="off"></div><p class="hint" id="remuneration-help">É a remuneração passível de aproveitamento no SERO. Não informe o valor do DARF, da nota fiscal ou da retenção de INSS. Autônomos e MEI têm tratamento específico.</p></div>
+                  <label class="check-label"><input type="checkbox" id="special-case"><span>Minha obra tem partes antigas, regularização parcial ou condições especiais.</span></label>
+                </div>
+              </details>
+              <div class="step-actions"><button class="button primary" type="button" data-next>Continuar</button><button class="text-button" type="button" data-prev>Voltar</button></div>
+            </section>
+
+            <section data-step="3" aria-labelledby="step-title-3" hidden>
+              <p class="section-label">Antes de calcular</p>
+              <h2 id="step-title-3" tabindex="-1">Qual referência vamos usar?</h2>
+              <p class="section-description">O VAU é o valor por metro quadrado usado pelo SERO. Ele depende do estado, da destinação e do mês da aferição.</p>
+              <fieldset class="choice-fieldset">
+                <legend class="sr-only">Referência para a simulação</legend>
+                <div class="reference-options">
+                  <label class="reference-option"><input type="radio" name="reference" value="demo" checked><span><strong>Quero testar um exemplo</strong><small>Use um índice fictício para conhecer o cálculo.</small></span></label>
+                  <label class="reference-option"><input type="radio" name="reference" value="manual"><span><strong>Tenho o VAU consultado no SERO</strong><small>Informe o índice e sua competência.</small></span></label>
+                </div>
+              </fieldset>
+              <div id="reference-demo" class="notice demo-notice"><strong>Exemplo didático</strong><p>VAU fictício de <strong>R$ 2.000,00/m²</strong>. Não corresponde à tabela oficial nem prevê o valor da sua obra.</p></div>
+              <div id="reference-manual" class="conditional-panel" hidden>
+                <div class="fields-grid">
+                  <div class="field"><label for="vau">VAU consultado no SERO</label><div class="input-unit currency"><span aria-hidden="true">R$</span><input type="text" id="vau" inputmode="decimal" placeholder="Valor por m²" autocomplete="off"></div></div>
+                  <div class="field"><label for="reference-month">Mês da aferição / referência do VAU</label><input type="month" id="reference-month"></div>
+                </div>
+                <label class="check-label"><input type="checkbox" id="vau-confirm"><span>Conferi este VAU no SERO para a UF, destinação e mês selecionados.</span></label>
+                <p class="hint">O simulador não acessa o SERO e não valida o índice informado.</p>
+              </div>
+              <p class="calculation-note">Você verá a memória de cálculo e as premissas do cenário. A simulação não emite guia e não substitui a aferição da Receita Federal.</p>
+              <div class="step-actions"><button class="button primary" type="submit" id="calculate">Ver minha simulação</button><button class="text-button" type="button" data-prev>Voltar</button></div>
+            </section>
+          </div>
+        </form>
+
+        <section id="result" class="result-card" aria-labelledby="result-title" hidden>
+          <div class="result-heading"><span id="result-mode" class="badge"></span><p class="section-label">Gaivota Consultoria Contábil</p><h2 id="result-title" tabindex="-1">Sua simulação</h2><p id="result-subtitle"></p><p id="result-amount" class="result-amount"></p><div id="result-explanation"></div></div>
+          <div class="result-body">
+            <div id="result-warnings" class="result-warnings" role="status"></div>
+            <section class="result-section" aria-labelledby="inputs-title"><h3 id="inputs-title">O cenário considerado</h3><div id="result-inputs" class="result-inputs"></div></section>
+            <section class="result-section" aria-labelledby="breakdown-title"><h3 id="breakdown-title">Como chegamos ao resultado</h3><div class="table-scroll"><table id="breakdown"><caption class="sr-only">Memória de cálculo da simulação</caption><thead><tr><th scope="col">Etapa do cálculo</th><th scope="col">Valor</th></tr></thead><tbody></tbody></table></div></section>
+            <details class="result-details"><summary>Ver composição dos encargos<span class="details-plus" aria-hidden="true">+</span></summary><div class="table-scroll"><table id="rate-breakdown"><caption class="sr-only">Alíquotas e encargos considerados</caption><thead><tr><th scope="col">Contribuição</th><th scope="col">Alíquota</th><th scope="col">Valor</th></tr></thead><tbody></tbody></table></div></details>
+            <section class="result-section assumptions" aria-labelledby="assumptions-title"><h3 id="assumptions-title">O que esta simulação considera</h3><div id="result-assumptions"></div></section>
+            <div class="result-actions"><button class="button secondary" id="copy" type="button">Copiar resultado</button><button class="button secondary" id="print" type="button">Imprimir / salvar PDF</button><button class="text-button" id="edit" type="button">Alterar informações</button></div>
+            <div class="consultation"><div><p class="section-label">Um próximo passo, com orientação</p><h3>Vamos olhar para a sua obra?</h3><p>A documentação pode mudar o enquadramento e o resultado. A Gaivota ajuda você a entender o seu caso.</p></div><a class="button primary" id="contact-link" href="https://wa.me/5511926660609" target="_blank" rel="noopener noreferrer">Conversar com a Gaivota</a></div>
+          </div>
+        </section>
+        <button class="text-button reset-button" id="reset" type="button">Começar uma nova simulação</button>
+      </div>
+
+      <aside class="sidebar" aria-label="Resumo e informações úteis">
+        <section class="summary-card"><p class="section-label">Seu cenário</p><h2>Um passo de cada vez.</h2><div id="live-summary"><dl><div><dt>Responsável</dt><dd>Pessoa física</dd></div><div><dt>Área principal</dt><dd>A informar</dd></div><div><dt>Referência</dt><dd>Exemplo didático</dd></div></dl></div><p class="summary-footnote">As informações ficam no seu navegador durante esta simulação.</p></section>
+        <section class="help-card"><span class="help-mark" aria-hidden="true">“</span><h2>Não sabe alguma resposta?</h2><p>Tudo bem. Você pode testar o exemplo e entender o que será necessário para analisar a sua obra.</p><a href="https://wa.me/5511926660609" target="_blank" rel="noopener noreferrer">Tirar uma dúvida com a Gaivota</a></section>
+      </aside>
+    </div>
+
+    <section class="questions" aria-labelledby="faq-title">
+      <div class="questions-intro"><p class="eyebrow">Para usar com tranquilidade</p><h2 id="faq-title">Algumas dúvidas<br><em>antes de seguir.</em></h2></div>
+      <div class="questions-list">
+        <details><summary>O cálculo é igual para pessoa física e jurídica?<span class="details-plus" aria-hidden="true">+</span></summary><div><p>O enquadramento muda. A pessoa física segue a aferição indireta. Para pessoa jurídica, a existência de contabilidade regular da obra precisa ser avaliada antes de usar a estimativa por área. As condições da empresa também podem alterar os encargos.</p></div></details>
+        <details><summary>O que é o VAU e onde posso consultá-lo?<span class="details-plus" aria-hidden="true">+</span></summary><div><p>VAU é o Valor Atualizado Unitário utilizado pelo SERO. A consulta é feita no menu “Consultar Tabela VAU” do sistema, selecionando o ano e o estado. Confira também a destinação e o mês da aferição. Um valor de CUB ou de SINAPI não deve ser tratado automaticamente como VAU.</p></div></details>
+        <details><summary>Posso informar o INSS que já paguei como abatimento?<span class="details-plus" aria-hidden="true">+</span></summary><div><p>O campo opcional deste simulador recebe a remuneração de empregados passível de aproveitamento no SERO, atualizada e vinculada ao CNO. Guias pagas, notas fiscais, retenções, autônomos e MEI têm regras próprias e precisam ser analisados separadamente.</p></div></details>
+        <details><summary>O resultado já é o valor que vou pagar?<span class="details-plus" aria-hidden="true">+</span></summary><div><p>É uma simulação do cenário informado. O exemplo didático usa um índice fictício. Mesmo com um VAU informado, a documentação, o período da obra, a classificação de áreas, os créditos e outras condições podem alterar a apuração. O valor definitivo depende dos procedimentos de regularização aplicáveis.</p></div></details>
+      </div>
+    </section>
+
+    <section class="methodology" aria-label="Metodologia e fontes">
+      <details><summary><span>Como calculamos e fontes</span><span class="details-plus" aria-hidden="true">+</span></summary><div class="methodology-content"><p>Nos cenários de aferição indireta por área contemplados, a simulação considera a área equivalente, o VAU informado, o material predominante, a categoria da intervenção, o fator social quando aplicável e as alíquotas do perfil selecionado. A memória apresenta os valores efetivamente utilizados. Situações que exigem análise específica são indicadas no resultado.</p><p>Esta é uma ferramenta independente da Gaivota Consultoria Contábil. Não está integrada aos sistemas da Receita Federal. As regras e os índices devem ser conferidos para a situação e a competência da obra.</p><h3>Referências</h3><ol class="references"><li>BRASIL. Receita Federal. <strong>Aferição de obra no Sero.</strong> Disponível em: <a href="https://www.gov.br/receitafederal/pt-br/assuntos/construcao-civil/sero/afericao/como-regularizar" target="_blank" rel="noopener noreferrer">portal da Receita Federal — aferição</a>. Acesso em: 2 dez. 2026.</li><li>BRASIL. Receita Federal. <strong>Contabilidade regular.</strong> Disponível em: <a href="https://www.gov.br/receitafederal/pt-br/assuntos/construcao-civil/sero/contabilidade" target="_blank" rel="noopener noreferrer">portal da Receita Federal — contabilidade</a>. Acesso em: 2 dez. 2026.</li><li>BRASIL. Receita Federal. <strong>Manual do Sero.</strong> Versão 3.0. Brasília, DF: Receita Federal, 2024. Disponível em: <a href="https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/manuais/manual-do-sero/manual-do-sero.pdf" target="_blank" rel="noopener noreferrer">Manual do Sero em PDF</a>. Acesso em: 2 dez. 2026.</li></ol></div></details>
+    </section>
+    <noscript><div class="noscript-note">Ative o JavaScript do seu navegador para usar o simulador. Você também pode <a href="https://wa.me/5511926660609">conversar com a Gaivota</a> sobre a sua obra.</div></noscript>
+  </main>
+  <footer class="site-footer"><a href="/" class="footer-brand">Gaivota <span>Consultoria Contábil</span></a><p>Conhecimento técnico.<br>Cuidado com a sua história.</p><span class="footer-note">Simulação preliminar · PF e PJ</span></footer>
+</body>
+</html>
